@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flink Christmas Reel</title>
+<meta name="claude:search" content="Flink car washing service Christmas marketing reel. Animated Instagram Reel with five frames: hook, offer, service showcase, contact, and CTA. Blue and white theme with festive Christmas decorations, snowfall, and bold pricing at 699 rupees per month.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Flink Blue & White palette with Christmas accents */
+  --flink-blue: #0047AB;
+  --flink-blue-dark: #003080;
+  --flink-blue-light: #1a6fdf;
+  --flink-white: #ffffff;
+  --christmas-red: #c0392b;
+  --christmas-gold: #f1c40f;
+  --christmas-green: #27ae60;
+  --snow-white: #f0f4ff;
+  --bg-dark: #001a3a;
+  /* Layout: centered phone frame, animated slides */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #0a0a1a;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-frame {
+  width: 360px;
+  height: 640px;
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  background: var(--flink-blue);
+  box-shadow: 0 0 60px rgba(0, 71, 171, 0.4), 0 0 120px rgba(0, 71, 171, 0.15);
+}
+
+.slides-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  padding: 32px 24px;
+  overflow: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---- SLIDE 1: HOOK ---- */
+.slide-1 {
+  background: linear-gradient(170deg, var(--bg-dark) 0%, var(--flink-blue) 50%, var(--flink-blue-dark) 100%);
+}
+
+.logo-container {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.logo-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: 72px;
+  color: var(--flink-white);
+  letter-spacing: -2px;
+  line-height: 1;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.santa-hat {
+  position: absolute;
+  top: -38px;
+  right: -12px;
+  width: 70px;
+  height: 60px;
+}
+
+.hook-tagline {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--flink-white);
+  text-align: center;
+  line-height: 1.4;
+  max-width: 280px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+.hook-tagline em {
+  color: var(--christmas-gold);
+  font-style: normal;
+}
+
+.hook-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 12px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 1s forwards;
+}
+
+/* ---- SLIDE 2: OFFER ---- */
+.slide-2 {
+  background: linear-gradient(170deg, var(--flink-blue) 0%, #0055cc 60%, var(--flink-blue-light) 100%);
+}
+
+.offer-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--christmas-gold);
+  margin-bottom: 8px;
+}
+
+.price-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.rupee {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--flink-white);
+  line-height: 1;
+  margin-top: 10px;
+}
+
+.amount {
+  font-size: 96px;
+  font-weight: 900;
+  color: var(--flink-white);
+  line-height: 1;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+.per-month {
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+}
+
+.offer-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.9);
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+.offer-desc strong {
+  color: var(--flink-white);
+}
+
+.price-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 100px;
+  padding: 8px 20px;
+  margin-top: 20px;
+}
+
+.price-badge span {
+  font-size: 13px;
+  color: var(--flink-white);
+  font-weight: 600;
+}
+
+.sparkle {
+  display: inline-block;
+  animation: sparkle 1.5s ease infinite;
+}
+
+/* ---- SLIDE 3: SERVICE ---- */
+.slide-3 {
+  background: linear-gradient(170deg, var(--flink-blue-dark) 0%, var(--flink-blue) 100%);
+}
+
+.service-icon {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.service-icon svg {
+  width: 60px;
+  height: 60px;
+}
+
+.service-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--flink-white);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.service-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.service-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+}
+
+.check-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--christmas-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.check-circle svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- SLIDE 4: CONTACT ---- */
+.slide-4 {
+  background: linear-gradient(170deg, #002255 0%, var(--flink-blue) 60%, var(--flink-blue-light) 100%);
+}
+
+.contact-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--flink-white);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.whatsapp-card {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.wa-icon {
+  width: 44px;
+  height: 44px;
+  background: #25D366;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wa-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.wa-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wa-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+.wa-number {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--flink-white);
+}
+
+.tc-text {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 24px;
+}
+
+/* ---- SLIDE 5: CTA ---- */
+.slide-5 {
+  background: linear-gradient(170deg, var(--flink-blue) 0%, var(--bg-dark) 100%);
+}
+
+.cta-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--flink-white);
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.cta-heading em {
+  color: var(--christmas-gold);
+  font-style: normal;
+}
+
+.play-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #000;
+  border-radius: 12px;
+  padding: 10px 20px 10px 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.play-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.play-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.play-text small {
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.5px;
+}
+
+.play-text strong {
+  font-size: 18px;
+  color: var(--flink-white);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.cta-logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  color: var(--flink-white);
+  margin-top: 32px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ---- SNOWFALL ---- */
+.snow-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.snowflake {
+  position: absolute;
+  top: -8px;
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  animation: fall linear infinite;
+  user-select: none;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(660px) rotate(360deg); opacity: 0.2; }
+}
+
+/* ---- CHRISTMAS CORNERS ---- */
+.corner-decor {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.corner-tl {
+  top: 0;
+  left: 0;
+}
+
+.corner-br {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+
+/* ---- ORNAMENTS ---- */
+.ornament {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ornament-1 {
+  top: 12px;
+  right: 16px;
+  animation: sway 3s ease-in-out infinite;
+}
+
+.ornament-2 {
+  top: 8px;
+  left: 20px;
+  animation: sway 3.5s ease-in-out 0.5s infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* ---- PROGRESS BAR ---- */
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--christmas-gold);
+  z-index: 20;
+  transition: width 0.3s linear;
+}
+
+/* ---- SLIDE INDICATORS ---- */
+.indicators {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 4px;
+  z-index: 20;
+}
+
+.indicator {
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.indicator-fill {
+  height: 100%;
+  width: 0;
+  background: var(--flink-white);
+  border-radius: 2px;
+}
+
+.indicator.done .indicator-fill { width: 100%; }
+.indicator.active .indicator-fill { animation: fillBar 4s linear forwards; }
+
+@keyframes fillBar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* ---- CONTROLS ---- */
+.controls {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 25;
+}
+
+.ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: var(--flink-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.ctrl-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.slide.active .animate-in {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.slide.active .play-badge.animate-in {
+  animation: fadeUp 0.6s ease forwards, pulse 2s ease 1s infinite;
+}
+
+.animate-in { opacity: 0; }
+.delay-1 { animation-delay: 0.2s !important; }
+.delay-2 { animation-delay: 0.4s !important; }
+.delay-3 { animation-delay: 0.6s !important; }
+.delay-4 { animation-delay: 0.8s !important; }
+.delay-5 { animation-delay: 1.0s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { animation: none; opacity: 0.4; }
+  .slide { transition: opacity 0.3s ease; transform: none !important; }
+  .slide.active { transform: none !important; }
+  @keyframes fillBar { from { width: 100%; } to { width: 100%; } }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Snow -->
+  <div class="snow-container" id="snow"></div>
+
+  <!-- Corner Decorations -->
+  <svg class="corner-decor corner-tl" width="80" height="80" viewBox="0 0 80 80" fill="none">
+    <path d="M0 0 C0 0 20 5 35 15 C45 22 50 32 55 42 C58 48 60 55 60 60" stroke="#27ae60" stroke-width="2.5" fill="none" opacity="0.6"/>
+    <path d="M0 0 C0 0 10 12 22 25 C30 34 38 40 45 48" stroke="#27ae60" stroke-width="2" fill="none" opacity="0.4"/>
+    <circle cx="30" cy="18" r="5" fill="#c0392b" opacity="0.8"/>
+    <circle cx="18" cy="30" r="4" fill="#f1c40f" opacity="0.7"/>
+    <circle cx="42" cy="35" r="3.5" fill="#c0392b" opacity="0.7"/>
+  </svg>
+
+  <svg class="corner-decor corner-br" width="80" height="80" viewBox="0 0 80 80" fill="none">
+    <path d="M0 0 C0 0 20 5 35 15 C45 22 50 32 55 42 C58 48 60 55 60 60" stroke="#27ae60" stroke-width="2.5" fill="none" opacity="0.6"/>
+    <path d="M0 0 C0 0 10 12 22 25 C30 34 38 40 45 48" stroke="#27ae60" stroke-width="2" fill="none" opacity="0.4"/>
+    <circle cx="30" cy="18" r="5" fill="#c0392b" opacity="0.8"/>
+    <circle cx="18" cy="30" r="4" fill="#f1c40f" opacity="0.7"/>
+  </svg>
+
+  <!-- Ornaments -->
+  <svg class="ornament ornament-1" width="28" height="40" viewBox="0 0 28 40">
+    <line x1="14" y1="0" x2="14" y2="10" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+    <rect x="10" y="8" width="8" height="4" rx="1" fill="#f1c40f" opacity="0.8"/>
+    <circle cx="14" cy="24" r="12" fill="#c0392b"/>
+    <ellipse cx="14" cy="24" rx="12" ry="12" fill="url(#ornGrad1)"/>
+    <ellipse cx="10" cy="20" rx="3" ry="4" fill="rgba(255,255,255,0.2)" transform="rotate(-20 10 20)"/>
+    <defs><radialGradient id="ornGrad1" cx="40%" cy="35%"><stop offset="0%" stop-color="#e74c3c"/><stop offset="100%" stop-color="#96281b"/></radialGradient></defs>
+  </svg>
+
+  <svg class="ornament ornament-2" width="22" height="34" viewBox="0 0 22 34">
+    <line x1="11" y1="0" x2="11" y2="8" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+    <rect x="8" y="6" width="6" height="3" rx="1" fill="#f1c40f" opacity="0.8"/>
+    <circle cx="11" cy="20" r="10" fill="#f1c40f"/>
+    <ellipse cx="11" cy="20" rx="10" ry="10" fill="url(#ornGrad2)"/>
+    <ellipse cx="8" cy="17" rx="2.5" ry="3" fill="rgba(255,255,255,0.25)" transform="rotate(-15 8 17)"/>
+    <defs><radialGradient id="ornGrad2" cx="40%" cy="35%"><stop offset="0%" stop-color="#f9e547"/><stop offset="100%" stop-color="#c49b08"/></radialGradient></defs>
+  </svg>
+
+  <!-- Slide Indicators (Instagram-style) -->
+  <div class="indicators" id="indicators">
+    <div class="indicator active"><div class="indicator-fill"></div></div>
+    <div class="indicator"><div class="indicator-fill"></div></div>
+    <div class="indicator"><div class="indicator-fill"></div></div>
+    <div class="indicator"><div class="indicator-fill"></div></div>
+    <div class="indicator"><div class="indicator-fill"></div></div>
+  </div>
+
+  <div class="slides-container">
+
+    <!-- SLIDE 1: HOOK -->
+    <div class="slide slide-1 active" data-slide="0">
+      <div class="logo-container animate-in">
+        <div class="logo-text">flink</div>
+        <svg class="santa-hat" viewBox="0 0 70 60" fill="none">
+          <path d="M10 55 C10 55 15 30 25 20 C32 13 45 8 55 15 C60 18 62 25 58 32 C54 38 48 40 48 40" fill="#c0392b"/>
+          <path d="M5 52 C5 52 8 48 20 48 C35 48 55 50 65 52 C68 53 68 58 65 58 C55 58 35 56 20 56 C10 56 5 55 5 52Z" fill="white"/>
+          <circle cx="58" cy="12" r="6" fill="white"/>
+        </svg>
+      </div>
+      <div class="hook-tagline">This Christmas, give your car the <em>gift of shine</em></div>
+      <div class="hook-sub">Professional doorstep car care</div>
+    </div>
+
+    <!-- SLIDE 2: OFFER -->
+    <div class="slide slide-2" data-slide="1">
+      <div class="offer-label animate-in">Monthly Plans From</div>
+      <div class="price-block animate-in delay-1">
+        <span class="rupee">&#8377;</span>
+        <span class="amount">699</span>
+      </div>
+      <div class="per-month animate-in delay-2">/month</div>
+      <div class="offer-desc animate-in delay-3">
+        <strong>Daily exterior wiping</strong><br>for hatchbacks &amp; sedans
+      </div>
+      <div class="price-badge animate-in delay-4">
+        <span class="sparkle">&#10024;</span>
+        <span>Festive Season Special</span>
+        <span class="sparkle">&#10024;</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: SERVICE -->
+    <div class="slide slide-3" data-slide="2">
+      <div class="service-icon animate-in">
+        <svg viewBox="0 0 60 60" fill="none">
+          <path d="M10 40 C10 40 15 25 30 20 C45 15 50 25 50 30 L50 42 C50 44 48 46 46 46 L14 46 C12 46 10 44 10 42Z" fill="rgba(255,255,255,0.3)" stroke="white" stroke-width="1.5"/>
+          <circle cx="18" cy="46" r="5" fill="rgba(255,255,255,0.4)" stroke="white" stroke-width="1.5"/>
+          <circle cx="42" cy="46" r="5" fill="rgba(255,255,255,0.4)" stroke="white" stroke-width="1.5"/>
+          <path d="M5 32 L12 28" stroke="#4fc3f7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M55 32 L48 28" stroke="#4fc3f7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M3 36 L10 36" stroke="#4fc3f7" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+          <path d="M50 36 L57 36" stroke="#4fc3f7" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="service-title animate-in delay-1">What You Get</div>
+      <ul class="service-features">
+        <li class="animate-in delay-2">
+          <span class="check-circle"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Daily exterior wiping
+        </li>
+        <li class="animate-in delay-3">
+          <span class="check-circle"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Professional microfiber care
+        </li>
+        <li class="animate-in delay-4">
+          <span class="check-circle"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Doorstep convenience
+        </li>
+        <li class="animate-in delay-5">
+          <span class="check-circle"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Trained Flink professionals
+        </li>
+      </ul>
+    </div>
+
+    <!-- SLIDE 4: CONTACT -->
+    <div class="slide slide-4" data-slide="3">
+      <div class="contact-heading animate-in">Get Started<br>in Seconds</div>
+      <div class="whatsapp-card animate-in delay-1">
+        <div class="wa-icon">
+          <svg viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.264-1.222l-.306-.182-2.866.852.852-2.866-.182-.306A8 8 0 1112 20z"/>
+          </svg>
+        </div>
+        <div class="wa-text">
+          <span class="wa-label">WhatsApp Us</span>
+          <span class="wa-number">+91 98969 18759</span>
+        </div>
+      </div>
+      <div class="tc-text animate-in delay-2">*T&amp;C apply. Daily wiping for hatchbacks.</div>
+    </div>
+
+    <!-- SLIDE 5: CTA -->
+    <div class="slide slide-5" data-slide="4">
+      <div class="cta-heading animate-in">Download the<br><em>Flink</em> App<br>Today</div>
+      <div class="play-badge animate-in delay-1">
+        <div class="play-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 2.5L28 16L4 29.5V2.5Z" fill="white"/>
+          </svg>
+        </div>
+        <div class="play-text">
+          <small>GET IT ON</small>
+          <strong>Google Play</strong>
+        </div>
+      </div>
+      <div class="cta-logo animate-in delay-2">flink</div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="ctrl-btn" id="prevBtn" aria-label="Previous slide">
+      <svg viewBox="0 0 16 16"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="ctrl-btn" id="playBtn" aria-label="Play or pause">
+      <svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2l10 6-10 6V2z" fill="currentColor"/></svg>
+    </button>
+    <button class="ctrl-btn" id="nextBtn" aria-label="Next slide">
+      <svg viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const SLIDE_DURATION = 4000;
+  const TOTAL_SLIDES = 5;
+  let current = 0;
+  let playing = true;
+  let timer = null;
+
+  const slides = document.querySelectorAll('.slide');
+  const indicators = document.querySelectorAll('.indicator');
+  const playBtn = document.getElementById('playBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playIcon = document.getElementById('playIcon');
+
+  function goTo(index) {
+    if (index < 0) index = TOTAL_SLIDES - 1;
+    if (index >= TOTAL_SLIDES) index = 0;
+    slides[current].classList.remove('active');
+    indicators[current].classList.remove('active');
+    indicators[current].classList.remove('done');
+    current = index;
+    for (let i = 0; i < TOTAL_SLIDES; i++) {
+      indicators[i].classList.remove('active', 'done');
+      if (i < current) indicators[i].classList.add('done');
+    }
+    slides[current].classList.add('active');
+    indicators[current].classList.add('active');
+  }
+
+  function next() {
+    goTo((current + 1) % TOTAL_SLIDES);
+  }
+
+  function prev() {
+    goTo((current - 1 + TOTAL_SLIDES) % TOTAL_SLIDES);
+  }
+
+  function startAuto() {
+    stopAuto();
+    timer = setInterval(next, SLIDE_DURATION);
+  }
+
+  function stopAuto() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function togglePlay() {
+    playing = !playing;
+    if (playing) {
+      startAuto();
+      playIcon.innerHTML = '<path d="M4 2l10 6-10 6V2z" fill="currentColor"/>';
+    } else {
+      stopAuto();
+      playIcon.innerHTML = '<rect x="3" y="2" width="4" height="12" rx="1" fill="currentColor"/><rect x="9" y="2" width="4" height="12" rx="1" fill="currentColor"/>';
+    }
+  }
+
+  playBtn.addEventListener('click', togglePlay);
+  prevBtn.addEventListener('click', function() { prev(); if (playing) startAuto(); });
+  nextBtn.addEventListener('click', function() { next(); if (playing) startAuto(); });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') { prev(); if (playing) startAuto(); }
+    if (e.key === 'ArrowRight') { next(); if (playing) startAuto(); }
+    if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  });
+
+  // Snowfall
+  const snowContainer = document.getElementById('snow');
+  for (let i = 0; i < 30; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.textContent = Math.random() > 0.5 ? '\u2744' : '\u2022';
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.fontSize = (8 + Math.random() * 10) + 'px';
+    flake.style.opacity = 0.3 + Math.random() * 0.5;
+    flake.style.animationDuration = (4 + Math.random() * 6) + 's';
+    flake.style.animationDelay = Math.random() * 6 + 's';
+    snowContainer.appendChild(flake);
+  }
+
+  startAuto();
+})();
+</script>
+</body>
+</html>
