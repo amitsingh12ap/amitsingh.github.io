@@ -828,6 +828,121 @@ html, body {
   }
 
   startAuto();
+
+  // --- Christmas Audio: Synthesized bell chimes ---
+  let audioCtx = null;
+  let audioStarted = false;
+
+  function initAudio() {
+    if (audioStarted) return;
+    audioStarted = true;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    playChristmasBells();
+  }
+
+  function playBell(freq, startTime, duration, volume) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const osc2 = audioCtx.createOscillator();
+    const gain2 = audioCtx.createGain();
+
+    // Main bell tone
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(volume * 0.4, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration);
+
+    // Harmonic overtone for bell character
+    osc2.type = 'sine';
+    osc2.frequency.value = freq * 2.5;
+    gain2.gain.setValueAtTime(volume * 0.15, startTime);
+    gain2.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.6);
+    osc2.connect(gain2);
+    gain2.connect(audioCtx.destination);
+    osc2.start(startTime);
+    osc2.stop(startTime + duration);
+  }
+
+  function playChristmasBells() {
+    const now = audioCtx.currentTime;
+    const bpm = 140;
+    const beat = 60 / bpm;
+
+    // "Jingle Bells" melody (first phrase) - E E E, E E E, E G C D E
+    const notes = [
+      // "Jingle bells, jingle bells"
+      { note: 659, time: 0, dur: 0.3 },      // E5
+      { note: 659, time: beat, dur: 0.3 },    // E5
+      { note: 659, time: beat*2, dur: 0.5 },  // E5 (hold)
+      { note: 659, time: beat*3, dur: 0.3 },  // E5
+      { note: 659, time: beat*4, dur: 0.3 },  // E5
+      { note: 659, time: beat*5, dur: 0.5 },  // E5 (hold)
+      // "jingle all the way"
+      { note: 659, time: beat*6, dur: 0.3 },  // E5
+      { note: 784, time: beat*7, dur: 0.3 },  // G5
+      { note: 523, time: beat*8, dur: 0.3 },  // C5
+      { note: 587, time: beat*9, dur: 0.3 },  // D5
+      { note: 659, time: beat*10, dur: 0.8 }, // E5 (hold)
+      // "Oh what fun..."
+      { note: 698, time: beat*12, dur: 0.3 }, // F5
+      { note: 698, time: beat*13, dur: 0.3 }, // F5
+      { note: 698, time: beat*14, dur: 0.3 }, // F5
+      { note: 698, time: beat*14.5, dur: 0.3 }, // F5
+      { note: 698, time: beat*15, dur: 0.3 }, // F5
+      { note: 659, time: beat*16, dur: 0.3 }, // E5
+      { note: 659, time: beat*17, dur: 0.3 }, // E5
+      { note: 659, time: beat*17.5, dur: 0.3 }, // E5
+      // "...it is to ride"
+      { note: 659, time: beat*18, dur: 0.3 }, // E5
+      { note: 587, time: beat*19, dur: 0.3 }, // D5
+      { note: 587, time: beat*20, dur: 0.3 }, // D5
+      { note: 659, time: beat*21, dur: 0.3 }, // E5
+      { note: 587, time: beat*22, dur: 0.5 }, // D5
+      { note: 784, time: beat*23, dur: 0.8 }, // G5
+    ];
+
+    notes.forEach(n => {
+      playBell(n.note, now + n.time + 0.5, n.dur, 0.3);
+    });
+
+    // Loop after the melody finishes
+    const totalDuration = (beat * 24 + 1.5) * 1000;
+    setTimeout(() => {
+      if (audioStarted && playing) playChristmasBells();
+    }, totalDuration);
+  }
+
+  // Start audio on first user interaction (required by browsers)
+  document.addEventListener('click', initAudio, { once: true });
+  document.addEventListener('touchstart', initAudio, { once: true });
+
+  // Add audio icon to controls
+  const audioBtn = document.createElement('button');
+  audioBtn.className = 'ctrl-btn';
+  audioBtn.id = 'audioBtn';
+  audioBtn.title = 'Tap to play music';
+  audioBtn.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 1v10.5a3 3 0 1 0 2-2.83V3.5L14 5V2L8 1z" fill="currentColor" opacity="0.6"/></svg>';
+  audioBtn.style.position = 'absolute';
+  audioBtn.style.bottom = '100px';
+  audioBtn.style.right = '20px';
+  audioBtn.style.zIndex = '30';
+  audioBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (!audioStarted) {
+      initAudio();
+      audioBtn.style.opacity = '1';
+    } else {
+      audioStarted = false;
+      audioBtn.style.opacity = '0.5';
+    }
+  });
+  document.querySelector('.reel-container').appendChild(audioBtn);
+
+  startAuto();
 })();
 </script>
 </body>
